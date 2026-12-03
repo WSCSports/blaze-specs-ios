@@ -27,8 +27,8 @@ let package = Package(
     ],
     targets: [
         .binaryTarget(name: "BlazeSDK",
-                      url: "https://github.com/WSCSports/blaze-specs-ios/releases/download/2.0.0/BlazeSDK.zip",
-                      checksum: "bcc604a930bd498f149e3669ede1eaf90d3580907fc1b220a1e96e256b383a01"),
+                      url: "https://github.com/WSCSports/blaze-specs-ios/releases/download/1.21.5/BlazeSDK.zip",
+                      checksum: "381ad3c59b16fa57df7e7fcbd35168e43cc61f9ed281afc91c455f3cbc9a544d"),
         .target(name: "BlazeIMA",
                 dependencies: ["BlazeSDK",
                                .product(name: "GoogleInteractiveMediaAds",

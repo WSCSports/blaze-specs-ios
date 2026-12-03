@@ -286,11 +286,15 @@ extension BlazeIMAHandler: IMAAdsLoaderDelegate {
             }
         }
 
-        adsManager = adsLoadedData.adsManager
-        adsManager?.delegate = self
+        guard let manager = adsLoadedData.adsManager else {
+            sharedDelegate.onAdError("BlazeIMAHandler error loading ads: no ads manager")
+            return
+        }
+        adsManager = manager
+        manager.delegate = self
         // Initialize the ads manager.
-        adsManager?.initialize(with: nil)
-        adsManager?.volume = self.volume
+        manager.initialize(with: nil)
+        manager.volume = self.volume
     }
 
     func adsLoader(_ loader: IMAAdsLoader, failedWith adErrorData: IMAAdLoadingErrorData) {
